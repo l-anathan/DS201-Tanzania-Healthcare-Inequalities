@@ -5,6 +5,7 @@ date: "12/07/2026"
 output:
   github_document:
     toc: true
+    toc_depth: 3
   html_document:
     toc: true
     toc_float: true
@@ -129,71 +130,53 @@ Source: [2012 Population and Housing Census General Report](https://www.nbs.go.t
 
 ## Automatic Data Acquisition
 
-To ensure that this tutorial is reproducible and self-contained, the following code automatically retrieves the original healthcare facility datasets for 2012, 2013, and 2014 through the openAFRICA data portal, as well as the 2012 Population and Housing Census General Report from Tanzania's National Bureau of Statistics. The raw datasets are stored in a designated directory to preserve the original source material separately from the cleaned and processed datasets. The code checks whether each file already exists before downloading it, avoiding unnecessary downloads and allowing users to reproduce the analysis in a new computing environment.
-```{r automatic-data-download, message=FALSE, warning=FALSE}
-# Load the package required to access the data portal API
-library(jsonlite)
+To ensure that this tutorial is reproducible and self-contained, the data acquisition process has been automated. The original healthcare facility datasets for 2012, 2013, and 2014 are archived within the project's GitHub repository because the original government download links were inaccessible during the development of this tutorial. The 2012 Population and Housing Census is downloaded directly from Tanzania's National Bureau of Statistics. The code creates the necessary project directories, checks whether the required datasets already exist, downloads any missing files, and verifies their availability before proceeding with data preprocessing. This approach allows users to reproduce the analysis without manually downloading or uploading the datasets.
 
-# Create directories if they do not already exist
+```{r automatic-data-acquisition, message=FALSE, warning=FALSE}
+# Create the directories required for the project
 dir.create("data/raw", recursive = TRUE, showWarnings = FALSE)
 dir.create("data/clean", recursive = TRUE, showWarnings = FALSE)
 dir.create("data/processed", recursive = TRUE, showWarnings = FALSE)
 dir.create("figures", showWarnings = FALSE)
 dir.create("models", showWarnings = FALSE)
 
-# Identify the required healthcare datasets
-years <- c(2012, 2013, 2014)
-
-health_files <- paste0(
-  "data/raw/health_facilities_", years, ".csv"
+# GitHub repository containing archived healthcare datasets
+github_base <- paste0(
+  "https://raw.githubusercontent.com/",
+  "l-anathan/",
+  "DS201-Tanzania-Healthcare-Inequalities/",
+  "main/data/raw/"
 )
 
-# Download healthcare datasets if any are missing
-if (any(!file.exists(health_files))) {
+# Identify the required healthcare datasets
+health_files <- paste0(
+  "health_facilities_",
+  2012:2014,
+  ".csv"
+)
 
-  dataset_api <- paste0(
-    "https://open.africa/api/3/action/package_show?id=",
-    "mgawanyo-wa-vituo-vya-kutolea-huduma-za-afya-kwa-eneo"
-  )
+# Automatically download healthcare datasets if missing
+for (file in health_files) {
+  destination <- file.path("data/raw", file)
 
-  dataset_info <- jsonlite::fromJSON(dataset_api)
-  resources <- dataset_info$result$resources
-
-  for (year in years) {
-
-    destination <- paste0(
-      "data/raw/health_facilities_", year, ".csv"
+  if (!file.exists(destination)) {
+    download.file(
+      url = paste0(github_base, file),
+      destfile = destination,
+      mode = "wb"
     )
-
-    if (!file.exists(destination)) {
-
-      download_url <- resources$url[
-        resources$name == paste0(
-          "Health Facilities by Council - ", year
-        )
-      ]
-
-      stopifnot(length(download_url) == 1)
-
-      download.file(
-        download_url,
-        destfile = destination,
-        mode = "wb"
-      )
-    }
   }
 }
 
-# Download the 2012 Census General Report
+# Download the 2012 Population and Housing Census
+census_url <- paste0(
+  "https://www.nbs.go.tz/nbs/takwimu/",
+  "census2012/Census_General_Report.zip"
+)
+
 census_file <- "data/raw/Census General Report.pdf"
 
 if (!file.exists(census_file)) {
-
-  census_url <- paste0(
-    "https://www.nbs.go.tz/nbs/takwimu/",
-    "census2012/Census_General_Report.zip"
-  )
-
   temp_zip <- tempfile(fileext = ".zip")
 
   download.file(
@@ -202,18 +185,18 @@ if (!file.exists(census_file)) {
     mode = "wb"
   )
 
-  # Extract the census PDF into the raw data directory
-  unzip(
-    temp_zip,
-    files = "Census General Report.pdf",
-    exdir = "data/raw"
-  )
+  unzip(temp_zip, exdir = "data/raw")
 
   unlink(temp_zip)
 }
 
 # Verify that all required raw data files are available
-required_files <- c(health_files, census_file)
+required_files <- c(
+  file.path("data/raw", health_files),
+  census_file
+)
+
+stopifnot(all(file.exists(required_files)))
 
 data.frame(
   File = required_files,
