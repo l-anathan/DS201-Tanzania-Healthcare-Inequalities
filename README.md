@@ -425,6 +425,14 @@ data.frame(
     ## 3 data/raw/health_facilities_2014.csv      TRUE
     ## 4  data/raw/Census General Report.pdf      TRUE
 
+## Interactive Tutorial
+
+To reproduce this analysis, run the R code, and explore
+the datasets and visualizations, access the interactive
+project in Posit Cloud using the link below.
+
+[Run the Tutorial in Posit Cloud](https://posit.cloud/content/13509907)
+
 ## 2.2 Unit of Observation
 
 The primary unit of observation is the administrative council. For the
