@@ -1,7 +1,7 @@
 Beyond Population Size: Geographic Inequalities in Healthcare Provision
 in Tanzania
 ================
-Lily Anathan
+Lily Nathan
 12/07/2026
 
 - [1. Business Understanding](#1-business-understanding)
