@@ -89,6 +89,14 @@ Lily Nathan
   - [8.3 Future Research](#83-future-research)
 - [9. Conclusion](#9-conclusion)
 
+## Interactive Tutorial
+
+To reproduce this analysis, run the R code, and explore
+the datasets and visualizations, access the interactive
+project in Posit Cloud using the link below.
+
+[Run the Tutorial in Posit Cloud](https://posit.cloud/content/13509907)
+
 # 1. Business Understanding
 
 ## 1.1 Background and Motivation
@@ -424,14 +432,6 @@ data.frame(
     ## 2 data/raw/health_facilities_2013.csv      TRUE
     ## 3 data/raw/health_facilities_2014.csv      TRUE
     ## 4  data/raw/Census General Report.pdf      TRUE
-
-## Interactive Tutorial
-
-To reproduce this analysis, run the R code, and explore
-the datasets and visualizations, access the interactive
-project in Posit Cloud using the link below.
-
-[Run the Tutorial in Posit Cloud](https://posit.cloud/content/13509907)
 
 ## 2.2 Unit of Observation
 
