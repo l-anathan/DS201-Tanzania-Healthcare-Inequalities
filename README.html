@@ -604,7 +604,7 @@ padding-top: 0px;
 <h1 id="beyond-population-size-geographic-inequalities-in-healthcare-provision-in-tanzania">Beyond
 Population Size: Geographic Inequalities in Healthcare Provision in
 Tanzania</h1>
-<p>Lily Anathan 12/07/2026</p>
+<p>Lily Nathan 12/07/2026</p>
 <ul>
 <li><a href="#project-resources-and-video-walkthroughs">Project
 Resources and Video Walkthroughs</a>
@@ -734,6 +734,16 @@ Statistical and Methodological Limitations</a></li>
 <li><a href="#id_83-future-research">8.3 Future Research</a></li>
 </ul></li>
 <li><a href="#id_9-conclusion">9. Conclusion</a></li>
+<li><a href="#id_10-references-and-data-sources">10. References and Data
+Sources</a>
+<ul>
+<li><a href="#id_101-primary-data-sources">10.1 Primary Data
+Sources</a></li>
+<li><a href="#id_102-software-and-analytical-resources">10.2 Software
+and Analytical Resources</a></li>
+<li><a href="#id_103-data-availability-and-reproducibility">10.3 Data
+Availability and Reproducibility</a></li>
+</ul></li>
 </ul>
 <h2 id="project-resources-and-video-walkthroughs">Project Resources and
 Video Walkthroughs</h2>
@@ -6865,6 +6875,85 @@ Tanzania. The broader implication is that effective healthcare policy
 requires not only expanding the number of facilities but also ensuring
 that infrastructure is distributed in ways that reflect the diverse
 needs of the communities it is intended to serve.</p>
+<h1 id="id_10-references-and-data-sources">10. References and Data
+Sources</h1>
+<h2 id="id_101-primary-data-sources">10.1 Primary Data Sources</h2>
+<p>Ministry of Health, United Republic of Tanzania. (2012–2014).
+<em>Distribution of Health Facilities by Location (Mgawanyo wa Vituo vya
+Kutolea Huduma za Afya kwa Eneo).</em> openAFRICA.</p>
+<p><a href="https://open.africa/en/dataset/mgawanyo-wa-vituo-vya-kutolea-huduma-za-afya-kwa-eneo">Access
+the Original Healthcare Facility Dataset</a></p>
+<p>This dataset provides council-level information on the distribution
+of dispensaries, health centres, and hospitals across Tanzania,
+categorized by facility type and ownership. The 2012, 2013, and 2014
+datasets were used during data preparation and geographic harmonization,
+with the 2012 observations forming the basis of the primary statistical
+and predictive analyses.</p>
+<p>National Bureau of Statistics and Office of the Chief Government
+Statistician, United Republic of Tanzania. (2013). <em>2012 Population
+and Housing Census: Population Distribution by Administrative
+Areas.</em></p>
+<p><a href="https://www.nbs.go.tz/nbs/takwimu/census2012/Census_General_Report.zip">Access
+the 2012 Population and Housing Census General Report</a></p>
+<p>This report provides demographic information across Tanzania’s
+administrative areas. Council-level population statistics were
+programmatically extracted from the original PDF report and integrated
+with healthcare facility data to calculate population-adjusted measures
+of healthcare infrastructure availability.</p>
+<h2 id="id_102-software-and-analytical-resources">10.2 Software and
+Analytical Resources</h2>
+<p>All data preparation, visualization, statistical analysis, and
+predictive modeling were conducted using R and RStudio through Posit
+Cloud.</p>
+<ul>
+<li><a href="https://www.r-project.org/">R Project for Statistical
+Computing</a></li>
+<li><a href="https://posit.cloud/">Posit Cloud</a></li>
+<li><a href="https://rmarkdown.rstudio.com/">R Markdown
+Documentation</a></li>
+<li><a href="https://dplyr.tidyverse.org/">dplyr Documentation</a></li>
+<li><a href="https://ggplot2.tidyverse.org/">ggplot2
+Documentation</a></li>
+<li><a href="https://readr.tidyverse.org/">readr Documentation</a></li>
+<li><a href="https://stringr.tidyverse.org/">stringr
+Documentation</a></li>
+<li><a href="https://purrr.tidyverse.org/">purrr Documentation</a></li>
+<li><a href="https://tibble.tidyverse.org/">tibble
+Documentation</a></li>
+<li><a href="https://cran.r-project.org/package=janitor">janitor
+Documentation</a></li>
+<li><a href="https://cran.r-project.org/package=pdftools">pdftools
+Documentation</a></li>
+<li><a href="https://yihui.org/knitr/">knitr Documentation</a></li>
+<li><a href="https://cran.r-project.org/package=naniar">naniar
+Documentation</a></li>
+<li><a href="https://cran.r-project.org/package=lmtest">lmtest
+Documentation</a></li>
+</ul>
+<h2 id="id_103-data-availability-and-reproducibility">10.3 Data
+Availability and Reproducibility</h2>
+<p>The original healthcare facility datasets are archived within the
+project’s GitHub repository because the original government download
+links were inaccessible during the development of this tutorial. The
+census report is obtained directly from Tanzania’s National Bureau of
+Statistics.</p>
+<p>The raw datasets, cleaned datasets, final analytical dataset, R
+Markdown source code, visualizations, and explanatory documentation are
+available through the project repository.</p>
+<ul>
+<li><a href="https://github.com/l-anathan/DS201-Tanzania-Healthcare-Inequalities">GitHub
+Project Repository</a></li>
+<li><a href="https://github.com/l-anathan/DS201-Tanzania-Healthcare-Inequalities/tree/main/data/raw">Raw
+Data Files</a></li>
+<li><a href="https://github.com/l-anathan/DS201-Tanzania-Healthcare-Inequalities/tree/main/data/processed">Processed
+Analytical Dataset</a></li>
+<li><a href="https://posit.cloud/content/13509907">Interactive Posit
+Cloud Tutorial</a></li>
+</ul>
+<p>All derived variables, statistical results, predictive models, and
+visualizations were generated through the analytical workflow documented
+in this tutorial. The original data are attributed to their respective
+publishing institutions.</p>
 
 </body>
 </html>
