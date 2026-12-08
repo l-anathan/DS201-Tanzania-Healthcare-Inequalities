@@ -36,6 +36,34 @@ set.seed(201)
 theme_set(theme_minimal())
 ```
 
+## Project Resources and Video Walkthroughs
+
+All materials necessary to explore, reproduce, and
+understand this project are available below.
+
+### Interactive Tutorial
+
+[Run the Tutorial in Posit Cloud](https://posit.cloud/content/13509907)
+
+### Tutorial Video
+
+[Watch the Full Data Science Tutorial](https://youtu.be/dWu4wPFkb9I)
+
+This video provides a comprehensive, step-by-step
+walkthrough of the R code, data acquisition, data
+preparation, exploratory data analysis, statistical
+testing, machine learning, and model evaluation.
+
+### Presentation Video
+
+[Watch the Final Project Presentation](https://youtu.be/483DOxBIQ3o)
+
+This concise presentation follows the Assertion-Evidence
+approach to communicate the importance of the problem,
+key analytical findings, and actionable policy
+recommendations.
+
+
 # 1. Business Understanding
 
 ## 1.1 Background and Motivation

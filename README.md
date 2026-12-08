@@ -1,9 +1,14 @@
 Beyond Population Size: Geographic Inequalities in Healthcare Provision
 in Tanzania
 ================
-Lily Nathan
+Lily Anathan
 12/07/2026
 
+- [Project Resources and Video
+  Walkthroughs](#project-resources-and-video-walkthroughs)
+  - [Interactive Tutorial](#interactive-tutorial)
+  - [Tutorial Video](#tutorial-video)
+  - [Presentation Video](#presentation-video)
 - [1. Business Understanding](#1-business-understanding)
   - [1.1 Background and Motivation](#11-background-and-motivation)
   - [1.2 Problem Statement](#12-problem-statement)
@@ -89,13 +94,30 @@ Lily Nathan
   - [8.3 Future Research](#83-future-research)
 - [9. Conclusion](#9-conclusion)
 
-## Interactive Tutorial
+## Project Resources and Video Walkthroughs
 
-To reproduce this analysis, run the R code, and explore
-the datasets and visualizations, access the interactive
-project in Posit Cloud using the link below.
+All materials necessary to explore, reproduce, and understand this
+project are available below.
+
+### Interactive Tutorial
 
 [Run the Tutorial in Posit Cloud](https://posit.cloud/content/13509907)
+
+### Tutorial Video
+
+[Watch the Full Data Science Tutorial](https://youtu.be/dWu4wPFkb9I)
+
+This video provides a comprehensive, step-by-step walkthrough of the R
+code, data acquisition, data preparation, exploratory data analysis,
+statistical testing, machine learning, and model evaluation.
+
+### Presentation Video
+
+[Watch the Final Project Presentation](https://youtu.be/483DOxBIQ3o)
+
+This concise presentation follows the Assertion-Evidence approach to
+communicate the importance of the problem, key analytical findings, and
+actionable policy recommendations.
 
 # 1. Business Understanding
 
